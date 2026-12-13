@@ -27,10 +27,35 @@ The business had made a decision early on to give **every user administrator acc
 |---|---|
 | **User** | Robert Taylor Jr, a contracted legal attorney |
 | **Event** | Payroll event added |
-| **Date and time** | 10 March 2023, 8:29:57 AM |
+| **Date and time** | `10/03/2023`, 8:29:57 AM |
 | **Account used** | `Legal\Administrator` |
 | **Device** | `Up2-NoGud` |
 | **IP address** | `152.207.255.255` |
+
+### Evidence from the exercise files
+
+The investigation compared two sources: the **event log** for the payroll change and the company's **employee directory**.
+
+**Event log** (`AdsmEmployeeService`, Event ID 1227)
+
+```
+Date: 10/03/2023   Time: 8:29:57 AM
+User: Legal\Administrator   Computer: Up2-NoGud
+IP: 152.207.255.255
+Description: Payroll event added. FAUX_BANK
+```
+
+**Employee directory match**
+
+| Name | Role | IP address | Status | Authorisation | Last access | Start date | End date |
+|---|---|---|---|---|---|---|---|
+| Robert Taylor Jr. | Legal attorney | `152.207.255.255` | Contractor | Admin | 8:29:57 am | 9/4/2019 | **12/27/2019** |
+
+The IP address and the last access time in the directory both match the event log exactly, which ties the payroll change to Robert Taylor Jr's account. The directory also shows:
+
+- His contract **ended on 12/27/2019**, but his account was still active and used years later
+- **All 10 users** in the directory have **Admin** authorisation, whatever their role or contract type
+- Other leavers (seasonal and part-time staff with end dates in 2020) still show Admin access in the directory
 
 ---
 
@@ -39,7 +64,7 @@ The business had made a decision early on to give **every user administrator acc
 | Issue | Why it matters |
 |---|---|
 | **Excessive privilege** | As a legal contractor, he had admin access to every department's information, including finance. His role only needed legal documents (reading and editing), not payroll. |
-| **Account lifecycle** | As a contractor, his account should only have been active for the length of his contract. No expiry meant access could outlast the business relationship. |
+| **Account lifecycle** | As a contractor, his account should only have been active for the length of his contract. His contract ended in December 2019, yet his account was still used for the payroll change. |
 
 ---
 
@@ -57,6 +82,7 @@ The business had made a decision early on to give **every user administrator acc
 ## Skills Demonstrated
 
 ![Skill](https://img.shields.io/badge/Event_Log_Review-informational?style=flat-square)
+![Skill](https://img.shields.io/badge/Log_%26_Directory_Correlation-informational?style=flat-square)
 ![Skill](https://img.shields.io/badge/Authorisation_Analysis-informational?style=flat-square)
 ![Skill](https://img.shields.io/badge/Principle_of_Least_Privilege-informational?style=flat-square)
 ![Skill](https://img.shields.io/badge/Separation_of_Duties-informational?style=flat-square)
@@ -65,9 +91,13 @@ The business had made a decision early on to give **every user administrator acc
 
 ---
 
-## Full Worksheet
+## Files
 
-The completed worksheet is in this repository: [`Access_Controls_Worksheet.pdf`](./Access_Controls_Worksheet.pdf)
+| File | What it is |
+|---|---|
+| [`Access_Controls_Worksheet.pdf`](./Access_Controls_Worksheet.pdf) | My completed access controls worksheet: notes, issues and recommendations |
+| [`Accounting_Exercise.xlsx`](./Accounting_Exercise.xlsx) | The exercise data: event log and employee directory |
+| [`Accounting_Exercise.pdf`](./Accounting_Exercise.pdf) | The same exercise data as a PDF for quick viewing |
 
 ---
 
