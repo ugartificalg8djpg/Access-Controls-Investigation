@@ -1,8 +1,8 @@
 <div align="center">
 
-# Access Controls Investigation: Unauthorised Payroll Deposit
+# User Access Investigation: Unauthorised Payroll Change
 
-**An access control review of a suspicious payroll event at a small business, identifying the authorisation failures behind it and the controls that would have prevented it, completed as part of the Google Cybersecurity Professional Certificate**
+**Working out how an unexpected payroll deposit was made at a small business, who had the access to do it, and the account changes that would have stopped it, completed as part of the Google Cybersecurity Professional Certificate**
 
 ![Access Control](https://img.shields.io/badge/Focus-Access_Control-A22846?style=for-the-badge&logo=springsecurity&logoColor=white)
 ![Least Privilege](https://img.shields.io/badge/Principle-Least_Privilege-1E90FF?style=for-the-badge&logo=letsencrypt&logoColor=white)
@@ -76,6 +76,12 @@ The IP address and the last access time in the directory both match the event lo
 | **Account expiry for contractors** | Operational | Contractor accounts are set to expire automatically when the contract ends |
 | **Separation of duties** | Managerial | Only the finance team can add payroll events |
 | **Multi-factor authentication** | Technical | MFA is required on all administrator accounts |
+
+---
+
+## How This Relates to IT Support
+
+Setting up starters, closing leaver accounts and handing out the right level of access are everyday support jobs. This case shows what happens when a leaver's account stays open and everyone has admin rights.
 
 ---
 
